@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog de Historias</title>
+    <link rel="stylesheet" href="blog.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-decoration">📚</div>
+        <h1>Slam</h1>
+        <nav>
+            <button onclick="filtrarHistorias('todas')">✨ Todas</button>
+            <button onclick="filtrarHistorias('Anécdotas')">🫣 Anécdotas</button>
+            <button onclick="filtrarHistorias('Confesiones')">🤫 Confesiones</button>
+            <button onclick="filtrarHistorias('Chisme')">🫢 Chisme</button>
+            <button onclick="mostrarContacto()">📧 Contacto</button>
+            <button id="modoBtn" onclick="toggleModoOscuro()">🌙 Modo oscuro</button>
+        </nav>
+    </header>
+
+    <section id="form-section">
+        <h2>📝 Agregar una historia</h2>
+        <form id="historiaForm" onsubmit="agregarHistoria(event)">
+            <input type="text" id="titulo" placeholder="✏️ Título de tu historia" required>
+
+            <select id="categoria" required>
+                <option value="">Selecciona una categoría</option>
+                <option value="Anécdotas">🫣 Anécdotas</option>
+                <option value="Confesiones">🤫 Confesiones</option>
+                <option value="Chisme">🫢 Chisme</option>
+            </select>
+
+            <textarea id="contenido" placeholder="📖 Escribe tu historia aquí..." required></textarea>
+            
+            <!-- Nueva sección para imágenes -->
+            <div class="image-upload-section">
+                <label for="imagenInput" class="image-label">
+                    📷 Agregar imagen (opcional)
+                </label>
+                <input type="file" id="imagenInput" accept="image/*" onchange="previsualizarImagen(event)">
+                
+                <!-- Vista previa de la imagen -->
+                <div id="imagePreview" style="display: none;">
+                    <img id="previewImg" src="" alt="Vista previa">
+                    <button type="button" onclick="eliminarPreview()" class="btn-remove-preview">❌ Quitar imagen</button>
+                </div>
+            </div>
+
+            <button type="submit">💾 Guardar Historia</button>
+        </form>
+    </section>
+
+    <!-- SECCIÓN DE CONTACTO -->
+    <section id="contacto-section" style="display: none;">
+        <h2>📧 Contacto</h2>
+        <p>¿Tienes alguna pregunta o sugerencia? ¡Contáctanos!</p>
+        <form id="contactoForm" onsubmit="enviarContacto(event)">
+            <input type="text" id="nombreContacto" placeholder="👤 Tu nombre" required>
+            <input type="email" id="emailContacto" placeholder="📧 Tu email" required>
+            <textarea id="mensajeContacto" placeholder="💬 Tu mensaje..." required></textarea>
+            <button type="submit">📤 Enviar Mensaje</button>
+        </form>
+        <button onclick="cerrarContacto()" class="btn-cerrar">← Volver</button>
+    </section>
+
+    <section id="historias">
+        <h2>📖 Historias Guardadas</h2>
+        <div id="listaHistorias"></div>
+    </section>
+
+    <script src="blog.js"></script>
+    <script src="imagenes.js"></script>
+</body>
+</html>

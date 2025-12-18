@@ -1,0 +1,574 @@
+/* =========================
+   RESETEO GENERAL
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   ESTILOS GENERALES DEL BODY
+   CON FONDO DE ICONOS TECH
+========================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+
+    /* Fondo con iconos tech - MODO CLARO */
+    background-image: url('WhatsApp Image 2025-12-18 at 2.21.14 AM.jpeg');
+    background-repeat: repeat;
+    background-size: 500px 500px;
+    background-attachment: fixed;
+
+    min-height: 100vh;
+    transition: background 0.5s ease;
+    position: relative;
+}
+
+/* Capa semi-transparente sobre el fondo */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* =========================
+   MODO OSCURO
+   Fondo tech oscuro
+========================= */
+body.dark {
+    background-color: #1a1a2e;
+    /* Mismo fondo pero con filtro oscuro */
+    background-image: url('WhatsApp Image 2025-12-18 at 2.21.14 AM.jpeg');
+    filter: brightness(0.3);
+}
+
+body.dark::before {
+    background: #060607b7;
+}
+
+/* Resetear filtro para el contenido */
+body.dark header,
+body.dark #historias,
+body.dark #contacto-section {
+    filter: brightness(1);
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    color: hwb(290 7% 9%);
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.8);
+    animation: slideDown 0.6s ease;
+    border-bottom: 1px solid #960ae2cb;
+    position: relative;
+    z-index: 10;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.header-decoration {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+/* =========================
+   NAVEGACIÓN
+========================= */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 1rem;
+}
+
+nav button {
+    padding: 12px 24px;
+    border: none;
+    background: rgba(255, 255, 255, 0.25);
+    color: #c488e9;
+    cursor: pointer;
+    border-radius: 25px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-weight: 600;
+}
+
+nav button:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+nav button:active {
+    transform: translateY(-1px);
+}
+
+/* =========================
+   SECCIONES PRINCIPALES
+========================= */
+#form-section, 
+#historias,
+#contacto-section {
+    background: rgba(255, 255, 255, 0.95);
+    margin: 30px auto;
+    padding: 30px;
+    width: 90%;
+    max-width: 800px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.8s ease;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+    z-index: 10;
+}
+
+body.dark #form-section,
+body.dark #historias,
+body.dark #contacto-section {
+    background: rgba(30, 30, 40, 0.95);
+    color: hsl(278, 56%, 70%);
+    border: 1px solid #a78bfaca;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#form-section h2,
+#historias h2,
+#contacto-section h2 {
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    color: #667eea;
+}
+
+body.dark #form-section h2,
+body.dark #historias h2,
+body.dark #contacto-section h2 {
+    color: #a78bfa;
+}
+
+/* =========================
+   FORMULARIOS (Historia y Contacto)
+========================= */
+#historiaForm input,
+#historiaForm textarea,
+#historiaForm select,
+#contactoForm input,
+#contactoForm textarea {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 15px;
+    border: 2px solid hsl(279, 81%, 62%);
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: hwb(0 100% 0%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body.dark #historiaForm input,
+body.dark #historiaForm textarea,
+body.dark #historiaForm select,
+body.dark #contactoForm input,
+body.dark #contactoForm textarea {
+    background: #2a2a3e;
+    color: #fff;
+    border-color: #a78bfaca;
+}
+
+#historiaForm input:focus,
+#historiaForm textarea:focus,
+#historiaForm select:focus,
+#contactoForm input:focus,
+#contactoForm textarea:focus {
+    outline: none;
+    border-color: hsl(272, 74%, 59%);
+    box-shadow: 0 0 0 3px #af89e1;
+    transform: translateY(-2px);
+}
+
+#historiaForm textarea,
+#contactoForm textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+#historiaForm select {
+    cursor: pointer;
+}
+
+/* =========================
+   SECCIÓN DE IMÁGENES
+========================= */
+.image-upload-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(102, 126, 234, 0.05);
+    border-radius: 10px;
+    border: 2px dashed rgba(102, 126, 234, 0.3);
+}
+
+body.dark .image-upload-section {
+    background: rgba(167, 139, 250, 0.05);
+    border-color: rgba(167, 139, 250, 0.3);
+}
+
+.image-label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #667eea;
+}
+
+body.dark .image-label {
+    color: #a78bfa;
+}
+
+#imagenInput {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #667eea;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+#imagenInput:hover {
+    border-color: #764ba2;
+    background: rgba(255, 255, 255, 0.95);
+    transform: scale(1.01);
+}
+
+body.dark #imagenInput {
+    background: rgba(42, 42, 62, 0.8);
+    border-color: #a78bfa;
+    color: #fff;
+}
+
+body.dark #imagenInput:hover {
+    background: rgba(42, 42, 62, 0.95);
+}
+
+#imagePreview {
+    margin-top: 15px;
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    animation: fadeIn 0.4s ease;
+}
+
+body.dark #imagePreview {
+    background: rgba(42, 42, 62, 0.5);
+    border-color: rgba(167, 139, 250, 0.3);
+}
+
+#previewImg {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: block;
+    margin: 0 auto;
+}
+
+.btn-remove-preview {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #ff4757;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-remove-preview:hover {
+    background: #ff3838;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(255, 71, 87, 0.4);
+}
+
+/* =========================
+   BOTONES DE FORMULARIO
+========================= */
+#historiaForm button[type="submit"],
+#contactoForm button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: lch(95.52% 0.52 290.36);
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+#historiaForm button[type="submit"]:hover,
+#contactoForm button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px #c097ecf4;
+}
+
+/* Botón cerrar contacto */
+.btn-cerrar {
+    width: 100%;
+    padding: 12px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.btn-cerrar:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   SECCIÓN DE CONTACTO
+========================= */
+#contacto-section p {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    color: #555;
+}
+
+body.dark #contacto-section p {
+    color: hsl(284, 63%, 68%);
+}
+
+/* =========================
+   ITEMS / HISTORIAS
+========================= */
+.item {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));
+    border-left: 5px solid #667eea;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    animation: slideIn 0.5s ease;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+body.dark .item {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.7), rgba(118, 75, 162, 0.7));
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.item:hover {
+    transform: translateX(10px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.item h3 {
+    color: #fff;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.categoria {
+    display: inline-block;
+    padding: 5px 15px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    color: #fff;
+    font-weight: 500;
+}
+
+.item p {
+    color: #f0f0f0;
+    line-height: 1.6;
+    margin: 15px 0;
+    font-size: 1rem;
+}
+
+.item small {
+    color: #ddd;
+    font-size: 0.85rem;
+}
+
+.historia-imagen {
+    width: 100%;
+    max-width: 500px;
+    margin: 15px auto;
+    display: block;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.historia-imagen:hover {
+    transform: scale(1.02);
+}
+
+.item button {
+    padding: 10px 20px;
+    background: #ff4757;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.item button:hover {
+    background: #ff3838;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(255, 71, 87, 0.4);
+}
+
+.empty-message {
+    text-align: center;
+    color: #999;
+    font-size: 1.3rem;
+    padding: 60px 20px;
+    background: rgba(102, 126, 234, 0.05);
+    border-radius: 10px;
+}
+
+body.dark .empty-message {
+    color: #a78bfa;
+    background: rgba(167, 139, 250, 0.05);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    nav {
+        gap: 8px;
+    }
+
+    nav button {
+        padding: 10px 18px;
+        font-size: 0.9rem;
+    }
+
+    #form-section,
+    #historias,
+    #contacto-section {
+        padding: 20px;
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    #form-section h2,
+    #historias h2,
+    #contacto-section h2 {
+        font-size: 1.5rem;
+    }
+
+    .item h3 {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    .header-decoration {
+        font-size: 2rem;
+    }
+
+    nav button {
+        padding: 8px 14px;
+        font-size: 0.85rem;
+    }
+
+    #form-section,
+    #historias,
+    #contacto-section {
+        padding: 15px;
+    }
+
+    #historiaForm input,
+    #historiaForm textarea,
+    #historiaForm select,
+    #contactoForm input,
+    #contactoForm textarea {
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+
+    .item {
+        padding: 15px;
+    }
+}
